@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.2em;
+      animation: fadeIn 2s ease;
+    }
+    h2 {
+      font-weight: normal;
+      margin-bottom: 1em;
+      animation: fadeIn 3s ease;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      animation: fall 6s linear infinite;
+      top: -10%;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes fall {
+      0% {transform: translateY(0) rotate(0deg);}
+      100% {transform: translateY(110vh) rotate(360deg);}
+    }
+    button {
+      background: #ff6f91;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday Puput 🎂</h1>
+  <h2>Semoga hari ini jadi hari terbaikmu 🎉🎉</h2>
+  <button onclick="alert('Happy Birthday, semoga puput selalu bahagia, cantik luar dalam, kuliahnya di mudahkan, dapet temen yg baik di kuliah, dan semua mimpimu tercapai 💕')">
+    Klik untuk pesan rahasia 🌹
+  </button>
+
+  <!-- musik romantis -->
+  <audio id="music" autoplay loop hidden>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // bikin hati jatuh romantis
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 500);
+
+    // autoplay fix (biar jalan di browser modern)
+    document.addEventListener("click", () => {
+      document.getElementById("music").play();
+    }, { once: true });
+  </script>
+</body>
+</html>
